@@ -1,8 +1,13 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, send_file
 from datetime import datetime, time as time_obj
 import sqlite3
 import threading
 import time
+import pandas as pd
+import io
+
+ADMIN_USERNAME = "admin"
+ADMIN_PASSWORD = "1234"
 
 app = Flask(__name__)
 
@@ -106,5 +111,37 @@ def process():
     )
 
 
+@app.route("/admin", methods=["GET", "POST"])
+def admin_login():
+    if request.method == "GET":
+        return render_template("admin_login.html")
+
+    username = request.form["username"]
+    password = request.form["password"]
+
+    if username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
+        return render_template("admin_panel.html")
+    else:
+        return "Hatalı giriş! <a href='/admin'>Tekrar dene</a>"
+
+
+@app.route("/download_excel")
+def download_excel():
+    conn = sqlite3.connect("database.db")
+    df = pd.read_sql_query("SELECT * FROM kayitlar", conn)
+    conn.close()
+
+    output = io.BytesIO()
+    df.to_excel(output, index=False, sheet_name="Kayitlar")
+    output.seek(0)
+
+    return send_file(
+        output,
+        as_attachment=True,
+        download_name="kayitlar.xlsx",
+        mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
+
+
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0")
+    app.run(host="0.0.0.0")

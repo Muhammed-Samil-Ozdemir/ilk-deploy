@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Girişi</title>
+    <style>
+        body { font-family: Arial; background: #f3f4f6; display: flex; height: 100vh; align-items: center; justify-content: center; }
+        .box { background: white; padding: 30px; border-radius: 12px; width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); text-align:center; }
+        input { width: 90%; padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #bbb; }
+        button { padding: 12px 20px; width: 100%; border: none; background:#4a90e2; color:white; border-radius:8px; cursor:pointer; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Admin Girişi</h2>
+
+    <form method="POST" action="/admin">
+        <input type="text" name="username" placeholder="Kullanıcı Adı" required>
+        <input type="password" name="password" placeholder="Şifre" required>
+        <button type="submit">Giriş Yap</button>
+    </form>
+</div>
+
+</body>
+</html>
